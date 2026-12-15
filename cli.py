@@ -1,5 +1,6 @@
 import argparse
-from .weather import geocode_city, get_forecast, weatherError
+
+from .weather import WeatherError, geocode_city, get_forecast
 
 def main():
     parser = argparse.ArgumentParser(description="Weather and news in your terminal")
@@ -10,7 +11,7 @@ def main():
     try:
         lat, lon, name = geocode_city(args.city)
         daily = get_forecast(lat, lon, args.days)
-    except weatherError as 0:
+    except WeatherError as e:
         print(e)
         return
 
